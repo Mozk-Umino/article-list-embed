@@ -5,16 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>記事一覧</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; margin: 0; padding: 8px 10px; font-size: 15px; line-height: 1.6; }
-  h2 { font-size: 16px; margin: 0 0 6px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 6px 0; border-bottom: 1px solid rgba(128,128,128,.35); }
-  li:last-child { border-bottom: none; }
-  a { color: inherit; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .date { display: block; font-size: 12px; opacity: .65; }
-  .empty { opacity: .65; }
+  :root {
+    color-scheme: light dark;
+    --card-bg: #ffffff;
+    --card-bg-hover: #f0f2f8;
+    --text: #1d2130;
+    --muted: #646b80;
+    --border: #c9cede;
+    --accent: #2f6fe4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --card-bg: #1d2029;
+      --card-bg-hover: #262a35;
+      --text: #e7e9f0;
+      --muted: #9aa0b4;
+      --border: #3a3f4d;
+      --accent: #5b8ff0;
+    }
+  }
+  body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; margin: 0; padding: 8px 10px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  a.item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text); text-decoration: none;
+    transition: background .15s, border-color .15s;
+  }
+  a.item:hover, a.item:active { background: var(--card-bg-hover); border-color: var(--accent); }
+  a.item .main { flex: 1; min-width: 0; }
+  a.item .title { display: block; font-weight: 600; }
+  a.item .date { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  a.item .arrow { color: var(--accent); font-size: 22px; font-weight: 700; line-height: 1; flex-shrink: 0; }
+  .empty { opacity: .65; padding: 6px 0; }
 </style>
 </head>
 <body>
@@ -49,17 +76,28 @@
       for (const it of items) {
         const li = document.createElement("li");
         const a = document.createElement("a");
+        a.className = "item";
         a.href = it.url;
         a.target = "_top";
         a.rel = "noopener";
-        a.textContent = it.title;
-        li.appendChild(a);
+        const main = document.createElement("span");
+        main.className = "main";
+        const title = document.createElement("span");
+        title.className = "title";
+        title.textContent = it.title;
+        main.appendChild(title);
         if (showDate && (it.publishedDate || it.published)) {
           const d = document.createElement("span");
           d.className = "date";
           d.textContent = it.publishedDate || String(it.published).slice(0, 10);
-          li.appendChild(d);
+          main.appendChild(d);
         }
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "›";
+        a.appendChild(main);
+        a.appendChild(arrow);
+        li.appendChild(a);
         list.appendChild(li);
       }
     } catch (e) {
