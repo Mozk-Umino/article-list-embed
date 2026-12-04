@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>article-list-embed</title>
+<style>
+  body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; margin: 24px; line-height: 1.7; }
+  code, pre { background: rgba(128,128,128,.15); padding: 2px 6px; border-radius: 4px; }
+  pre { padding: 12px; overflow-x: auto; }
+  iframe { border: 1px solid rgba(128,128,128,.4); border-radius: 6px; width: 100%; max-width: 640px; }
+</style>
+</head>
+<body>
+<h1>article-list-embed</h1>
+<p>自分の記事一覧を自動取得して並べる、汎用の埋め込みウィジェットです。用途は <code>configs/&lt;id&gt;.json</code> でパラメータ化されています。</p>
+<h2>使い方</h2>
+<pre>&lt;iframe src="embed.html?c=&lt;用途ID&gt;&amp;n=5&amp;date=1&amp;title=見出し"
+  width="100%" height="300" frameborder="0"&gt;&lt;/iframe&gt;</pre>
+<ul>
+  <li><code>c</code>：用途ID（configs のファイル名）</li>
+  <li><code>n</code>：表示件数（省略時は設定側の limit）</li>
+  <li><code>date</code>：日付表示（1=表示、0=非表示）</li>
+  <li><code>title</code>：見出し文（省略可）</li>
+</ul>
+<h2>デモ：pokepoke-decks-articles</h2>
+<iframe src="embed.html?c=pokepoke-decks-articles&title=デッキ紹介記事" height="320"></iframe>
+</body>
+</html>
